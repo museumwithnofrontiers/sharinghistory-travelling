@@ -66,8 +66,10 @@ mini-site: a request for
 ## Developer notes
 
 - `src/dataset.config.js` is the whole declaration and needs no edit;
-  `src/minisite.json` holds what is this exhibition's own (its legacy
-  address and id) and the parent site's Historical Profiles its menu lists.
+  `src/minisite.json` holds what is this exhibition's own: its family and
+  its partners' logos (`{ image, link, tip }`, each leading to the partner's
+  page on Sharing History). The menu's Historical Profiles come from the data
+  package (`manifest.site.parent.profiles`).
 
 ```bash
 docker run --rm -v "${PWD}:/app" -w /app node:24-alpine sh -c "npm ci && npm test && npm run lint && npm run build"
